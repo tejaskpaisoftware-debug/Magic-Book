@@ -1,0 +1,22 @@
+{
+  "exec": "node server.js",
+  "watch": [
+    "server.js",
+    "services/**/*.js"
+  ],
+  "ext": "js,json",
+  "delay": "500",
+  "signal": "SIGTERM",
+  "ignore": [
+    "server/output/**",
+    "server/uploads/**",
+    "server/templates/**",
+    "data/**",
+    "**/*.pdf",
+    "**/*.png",
+    "**/*.jpg",
+    "**/*.jpeg",
+    "node_modules/**",
+    ".git/**"
+  ]
+}

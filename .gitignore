@@ -1,0 +1,50 @@
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+
+# Next.js
+.next/
+
+# Generated files
+generated_images/
+generated_pdfs/
+generated_audio/
+uploads/
+
+# AI Models (too large)
+backend/models/*.onnx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and Tunnels
+*.log
+start_tunnels.py
+
+# Data/Cache
+npm-cache/
+ai-engine/server/uploads/**
+ai-engine/server/templates/**
+ai-engine/server/output/**
+
+# User Scripts (Root and Backend)
+backend/*.log
+backend/book_response.json
+backend/order_full.json
+backend/check_recent_orders.py
+backend/compare_orders.py
+backend/debug_order.py
+backend/inspect_order.py
+backend/inspect_types.py
+backend/test_db.py

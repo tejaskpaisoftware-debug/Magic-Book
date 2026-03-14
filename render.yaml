@@ -1,0 +1,55 @@
+services:
+  # --- BACKEND (FastAPI) ---
+  - name: magic-book-backend
+    type: web
+    env: python
+    rootDir: backend
+    plan: pro # Use Pro if free tier doesn't have enough RAM for AI models
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000 app.main:app --timeout 300
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: FAL_KEY
+        sync: false
+      - key: FRONTEND_URL
+        fromService:
+          name: magic-book-frontend
+          type: web
+          property: url
+
+  # --- AI-ENGINE (Node.js + Python) ---
+  - name: magic-book-ai-engine
+    type: web
+    env: docker
+    dockerFilePath: ai-engine/Dockerfile
+    rootDir: .
+    plan: pro
+    envVars:
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+
+  # --- FRONTEND (Next.js) ---
+  - name: magic-book-frontend
+    type: web
+    env: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NEXT_PUBLIC_BACKEND_URL
+        fromService:
+          name: magic-book-backend
+          type: web
+          property: url
+      - key: NEXT_PUBLIC_AI_ENGINE_URL
+        fromService:
+          name: magic-book-ai-engine
+          type: web
+          property: url

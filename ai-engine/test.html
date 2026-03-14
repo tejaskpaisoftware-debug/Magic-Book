@@ -1,0 +1,2474 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Book — Personalized Storybooks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --olive: #5a6b4d;
+      --olive-dark: #4a5a3f;
+      --olive-light: #8a9b7a;
+      --warm-bg: #faf7f2;
+      --text-dark: #2c2c2c;
+      --text-mid: #555;
+      --text-light: #888;
+      --accent: #d4763c;
+      --accent-light: #e8a06a;
+      --gold: #d4a853;
+      --card-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+      --book-ratio-w: 3;
+      --book-ratio-h: 4;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--warm-bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── Admin gear icon ─── */
+    .admin-gear {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .admin-gear:hover {
+      transform: rotate(90deg) scale(1.1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ════════════ HERO SECTION ════════════ */
+    .hero {
+      background: linear-gradient(165deg, var(--olive) 0%, var(--olive-dark) 100%);
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
+    }
+
+    /* Floating sparkles */
+    .sparkle {
+      position: absolute;
+      font-size: 16px;
+      opacity: 0.3;
+      animation: sparkleFloat 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleFloat {
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.2;
+      }
+
+      50% {
+        transform: translateY(-15px) scale(1.15);
+        opacity: 0.45;
+      }
+    }
+
+    .hero-books {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 2;
+      perspective: 800px;
+    }
+
+    .hero-book {
+      width: 186px;
+      height: 248px;
+      border-radius: 8px;
+      background: #f5f0e7;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .hero-book img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #f5f0e7;
+    }
+
+    .hero-book:nth-child(1) {
+      transform: rotate(-12deg) translateX(30px) translateY(10px) scale(0.9);
+      z-index: 1;
+    }
+
+    .hero-book:nth-child(2) {
+      transform: scale(1.05);
+      z-index: 3;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-book:nth-child(3) {
+      transform: rotate(12deg) translateX(-30px) translateY(10px) scale(0.9);
+      z-index: 1;
+    }
+
+    .hero-book:hover {
+      transform: scale(1.08) rotate(0deg) translateY(-10px) !important;
+      z-index: 10 !important;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-text {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero-text h1 .highlight {
+      color: var(--accent-light);
+    }
+
+    .hero-text p {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 16px;
+      max-width: 500px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(212, 118, 60, 0.4);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .hero-cta:hover {
+      background: #c16832;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 118, 60, 0.5);
+    }
+
+    /* ════════════ HOW IT WORKS ════════════ */
+    .how-section {
+      padding: 60px 20px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .how-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .how-section .subtitle {
+      color: var(--text-light);
+      font-size: 15px;
+      margin-bottom: 40px;
+    }
+
+    .how-steps {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .how-step {
+      flex: 1;
+      min-width: 200px;
+      max-width: 260px;
+    }
+
+    .how-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--olive-light), var(--olive));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 14px;
+      box-shadow: 0 4px 16px rgba(90, 107, 77, 0.25);
+    }
+
+    .how-step h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .how-step p {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+
+    /* ════════════ BOOKS GRID ════════════ */
+    .books-section {
+      padding: 50px 20px 70px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .books-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .books-section .subtitle {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 14px;
+      margin-bottom: 36px;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    /* Book Card */
+    .book-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .book-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 56px rgba(0, 0, 0, 0.12);
+    }
+
+    .book-cover {
+      aspect-ratio: var(--book-ratio-w) / var(--book-ratio-h);
+      background: linear-gradient(180deg, #f6f2ea 0%, #ece5d8 100%);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #f8f3eb;
+      transition: transform 0.4s;
+    }
+
+    .book-card:hover .book-cover img {
+      transform: scale(1.02);
+    }
+
+    .book-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--olive-dark);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .book-badge.gold {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .book-badge.accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .book-info {
+      padding: 18px 20px 22px;
+    }
+
+    .book-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--text-mid);
+    }
+
+    .book-rating .stars {
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .book-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+
+    .book-desc {
+      font-size: 13px;
+      color: var(--text-mid);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .book-features {
+      list-style: none;
+      padding: 0;
+    }
+
+    .book-features li {
+      font-size: 12px;
+      color: var(--text-mid);
+      padding: 2px 0;
+    }
+
+    .book-features li::before {
+      content: "\2726 ";
+      color: var(--olive);
+    }
+
+    .book-select-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--olive), var(--olive-dark));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 12px;
+    }
+
+    .book-select-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    /* ─── Loading / Empty ─── */
+    .loading-state,
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-light);
+    }
+
+    .loading-spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(90, 107, 77, 0.2);
+      border-top-color: var(--olive);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ════════════ PERSONALIZE MODAL / FLOW ════════════ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 95vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+      position: relative;
+      animation: modalIn 0.3s ease;
+    }
+
+    .modal.is-preview {
+      max-width: min(1160px, 96vw);
+      max-height: 96vh;
+      overflow-y: auto; /* Hidden ko hatakar auto kiya */
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #fbf8f1;
+    }
+
+    .modal.is-preview .m-step.active {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .modal.is-preview .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: visible;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.06);
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      background: rgba(0, 0, 0, 0.12);
+    }
+
+    .modal-header {
+      padding: 28px 28px 0;
+      text-align: center;
+    }
+
+    .modal-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .modal-header p {
+      font-size: 13px;
+      color: var(--text-mid);
+      margin-top: 4px;
+    }
+
+    .modal-body {
+      padding: 20px 28px 28px;
+    }
+
+    /* Steps inside modal */
+    .m-step {
+      display: none;
+    }
+
+    .m-step.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Upload zones */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .upload-zone {
+      border: 2px dashed rgba(90, 107, 77, 0.3);
+      border-radius: 14px;
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--olive);
+      background: rgba(90, 107, 77, 0.03);
+    }
+
+    .upload-zone.done {
+      border-color: var(--olive);
+      border-style: solid;
+      background: rgba(90, 107, 77, 0.04);
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .uz-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .uz-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .uz-hint {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .uz-preview {
+      display: none;
+    }
+
+    .uz-preview img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--olive);
+      margin-bottom: 4px;
+    }
+
+    .uz-preview .ok {
+      font-size: 11px;
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    .name-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      outline: none;
+      background: #fafafa;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--olive);
+    }
+
+    .m-btn {
+      display: flex;
+      width: 100%;
+      padding: 14px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .m-btn-primary {
+      background: linear-gradient(135deg, var(--olive), var(--olive-dark));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(90, 107, 77, 0.3);
+    }
+
+    .m-btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(90, 107, 77, 0.4);
+    }
+
+    .m-btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .m-btn-green {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(5, 150, 105, 0.3);
+    }
+
+    .m-btn-green:hover {
+      transform: translateY(-1px);
+    }
+
+    .m-btn-secondary {
+      background: #f5f5f5;
+      color: var(--text-dark);
+      border: 1px solid #d9d9d9;
+    }
+
+    .m-btn-secondary:hover:not(:disabled) {
+      background: #efefef;
+    }
+
+    .m-msg {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .m-msg.info {
+      display: block;
+      background: rgba(90, 107, 77, 0.08);
+      color: var(--olive-dark);
+    }
+
+    .m-msg.error {
+      display: block;
+      background: rgba(220, 38, 38, 0.08);
+      color: #991b1b;
+    }
+
+    .m-msg.success {
+      display: block;
+      background: rgba(5, 150, 105, 0.08);
+      color: #065f46;
+    }
+
+    /* Progress bar in modal */
+    .m-progress {
+      margin: 20px 0;
+    }
+
+    .m-prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-mid);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .m-prog-bar {
+      height: 6px;
+      background: #eee;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .m-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--olive), var(--accent));
+      background-size: 200% 100%;
+      transition: width 0.5s ease;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% center;
+      }
+
+      100% {
+        background-position: -200% center;
+      }
+    }
+
+    .m-center {
+      text-align: center;
+    }
+
+    .m-summary {
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0;
+    }
+
+    .m-sum-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 13px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .m-sum-row:last-child {
+      border-bottom: none;
+    }
+
+    .m-sum-row .k {
+      color: var(--text-mid);
+    }
+
+    .m-sum-row .v {
+      font-weight: 700;
+    }
+
+    .m-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .cartoon-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .cartoon-card {
+      border: 1px solid #e2ddcf;
+      border-radius: 14px;
+      background: #fcfaf5;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .cartoon-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      background: #f4f4f4;
+    }
+
+    .cartoon-meta {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-mid);
+    }
+
+    .cartoon-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .story-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 14px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .story-card {
+      border: 1px solid #e1d6bf;
+      background: #fffaf0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      min-height: 250px;
+    }
+
+    .story-card.is-cover {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .story-card .story-media {
+      background: #f1ede4;
+      border-right: 1px solid #e5dbc6;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .story-card.is-cover .story-media {
+      border-right: none;
+      border-bottom: 1px solid #e5dbc6;
+      min-height: 310px;
+    }
+
+    .story-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #f1ede4;
+    }
+
+    .story-card .meta {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .story-card .meta strong {
+      display: block;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #2f2f2f;
+    }
+
+    .story-card .meta p {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .final-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      position: sticky;
+      bottom: -28px; /* Padding adjust karne ke liye */
+      padding: 16px 28px 28px;
+      margin: 10px -28px -28px -28px; /* Edge to edge touch */
+      background: #fbf8f1;
+      z-index: 5;
+      border-top: 1px solid rgba(0,0,0,0.06); /* Ek halki si line for premium look */
+    }
+
+    .final-actions .m-btn {
+      margin: 0 !important;
+    }
+
+    .modal.is-preview #ms2.active {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .modal.is-preview #ms2 .modal-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
+      overflow-y: visible;
+    }
+
+    .modal.is-preview #ms2 .story-grid {
+      flex: 1 1 auto;
+      max-height: none;
+      min-height: 220px;
+    }
+
+    /* Story preview step */
+    .preview-wrap {
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      gap: 10px;
+    }
+
+    .preview-title {
+      text-align: center;
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .preview-title h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #243027;
+    }
+
+    .preview-title p {
+      color: var(--text-mid);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .preview-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(90deg, #f7f0e2 0%, #fdfaf3 46%, #f2e7d5 50%, #fdfaf3 54%, #f7f0e2 100%);
+      border: 1px solid #dcccae;
+      box-shadow: 0 18px 36px rgba(39, 33, 24, 0.18), inset 0 0 0 7px rgba(255, 255, 255, 0.44);
+      flex: 1;
+      min-height: clamp(360px, 56vh, 620px);
+    }
+
+    .preview-spread::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 50%;
+      width: 26px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center,
+          rgba(105, 84, 52, 0.25) 0%,
+          rgba(105, 84, 52, 0.11) 36%,
+          rgba(105, 84, 52, 0.03) 70%,
+          transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .preview-left {
+      position: relative;
+      z-index: 1;
+      padding: 22px 18px 24px;
+      background: linear-gradient(180deg, #f8f1e4 0%, #f6ecdb 100%);
+      border-right: 1px solid #e0d1b6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .preview-left img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center center;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid #d8c6a5;
+      box-shadow: 0 12px 24px rgba(54, 44, 30, 0.2);
+    }
+
+    .preview-right {
+      position: relative;
+      z-index: 1;
+      padding: 24px 30px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, #fffdf8 0%, #f8f1e2 100%);
+      overflow-y: auto;
+    }
+
+    .preview-text {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 2.15vw, 48px);
+      font-weight: 700;
+      line-height: 1.5;
+      color: #2f2b25;
+      letter-spacing: 0.1px;
+      white-space: pre-wrap;
+      text-wrap: balance;
+    }
+
+    .preview-page-no {
+      margin-top: 18px;
+      color: #8a8379;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .preview-actions {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .preview-nav {
+      border: 1px solid #d8ccb5;
+      background: #fffaf0;
+      color: #3a342a;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    .preview-nav:hover:not(:disabled) {
+      background: #fff;
+      border-color: #c6b89f;
+    }
+
+    .preview-nav:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .preview-indicator {
+      font-size: 13px;
+      color: #50483b;
+      font-weight: 700;
+      min-width: 90px;
+      text-align: center;
+    }
+
+    /* ─── Footer ─── */
+    .footer {
+      background: var(--olive-dark);
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 12px;
+    }
+
+    /* ─── Confetti ─── */
+    .confetti-p {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 700px) {
+      .hero-book {
+        width: 140px;
+        height: 187px;
+      }
+
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .upload-grid,
+      .name-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cartoon-preview-grid,
+      .cartoon-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card .story-media {
+        border-right: none;
+        border-bottom: 1px solid #e5dbc6;
+        min-height: 220px;
+      }
+
+      .final-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .modal.is-preview {
+        max-width: 96vw;
+      }
+
+      .preview-wrap {
+        padding: 12px;
+        gap: 8px;
+      }
+
+      .preview-title h3 {
+        font-size: 21px;
+      }
+
+      .preview-spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .preview-spread::before {
+        display: none;
+      }
+
+      .preview-left {
+        border-right: none;
+        border-bottom: 1px solid #e0d1b6;
+        padding: 14px 12px 12px;
+      }
+
+      .preview-left img {
+        max-height: min(56vh, 340px);
+        width: auto;
+      }
+
+      .preview-right {
+        padding: 16px 14px 18px;
+      }
+
+      .preview-text {
+        font-size: clamp(22px, 6vw, 32px);
+      }
+
+      .preview-actions {
+        grid-template-columns: 1fr;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="/admin.html" target="_blank" class="admin-gear" title="Admin Panel">⚙️</a>
+
+  <section class="hero">
+    <span class="sparkle" style="top:10%;left:8%;">✨</span>
+    <span class="sparkle" style="top:18%;right:12%;animation-delay:1.5s">🌟</span>
+    <span class="sparkle" style="bottom:20%;left:15%;animation-delay:3s">💫</span>
+    <span class="sparkle" style="bottom:15%;right:8%;animation-delay:2s">✨</span>
+    <span class="sparkle" style="top:40%;left:3%;animation-delay:4s">⭐</span>
+    <span class="sparkle" style="top:30%;right:5%;animation-delay:0.5s">🌸</span>
+
+    <div class="hero-books" id="hero-books">
+      <div class="hero-book" id="hb0">
+        <div
+          style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px;">
+          📖</div>
+      </div>
+      <div class="hero-book" id="hb1">
+        <div
+          style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px;">
+          📚</div>
+      </div>
+      <div class="hero-book" id="hb2">
+        <div
+          style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.3);font-size:40px;">
+          📖</div>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <h1>A Storybook Where Your<br>Child is the <span class="highlight">Star</span></h1>
+      <p>Personalized with your photos and names, each book celebrates the special bond between your child and the
+        people who love them most.</p>
+      <button class="hero-cta"
+        onclick="if(Object.keys(templatesById).length > 0) { const firstId = Object.keys(templatesById)[0]; openPersonalize(firstId, templatesById[firstId].title); } else { document.getElementById('books-sec').scrollIntoView({behavior:'smooth'}) }">🌟
+        Create My Child's Book</button>
+    </div>
+  </section>
+
+  <section class="how-section">
+    <h2>How the Magic Works</h2>
+    <p class="subtitle">Create a personalized book in just a few simple steps</p>
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-icon">📖</div>
+        <h3>Choose Your Story</h3>
+        <p>Pick from our collection of heartwarming stories, each designed to celebrate love and connection.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">📸</div>
+        <h3>Upload Photos</h3>
+        <p>Upload photos of your family members. We'll transform them into beautifully illustrated storybook characters.
+        </p>
+      </div>
+      <div class="how-step">
+        <div class="how-icon">🎉</div>
+        <h3>Enjoy Together</h3>
+        <p>Receive your personalized book and create magical memories reading together with your loved ones.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="books-section" id="books-sec">
+    <h2>Your Favorites</h2>
+    <p class="subtitle">⭐ The Perfect Gift for your Loved Ones ⭐</p>
+
+    <div class="loading-state" id="books-loading">
+      <div class="loading-spinner"></div>
+      <p>Loading stories...</p>
+    </div>
+
+    <div class="books-grid" id="books-grid"></div>
+
+    <div class="empty-state" id="books-empty" style="display:none;">
+      <p style="font-size:40px;margin-bottom:10px;">📄</p>
+      <p>No templates uploaded yet.</p>
+      <p style="margin-top:6px;font-size:13px;">Use the ⚙️ Admin Panel (top right) to upload PDF
+        templates.</p>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+
+      <div class="m-step active" id="ms-preview">
+        <div class="preview-wrap">
+          <div class="preview-title">
+            <h3 id="preview-book-title">Story Preview</h3>
+            <p>A quick look before personalization</p>
+          </div>
+
+          <div class="preview-spread">
+            <div class="preview-left">
+              <img id="preview-page-image" src="" alt="Story preview image" />
+            </div>
+            <div class="preview-right">
+              <div class="preview-text" id="preview-page-text">Loading story page...</div>
+              <div class="preview-page-no" id="preview-page-number">Page 1</div>
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button class="preview-nav" id="preview-prev" onclick="previewPrevPage()">← Previous</button>
+            <div class="preview-indicator" id="preview-indicator">1 / 5</div>
+            <button class="preview-nav" id="preview-next" onclick="previewNextPage()">Next →</button>
+          </div>
+
+          <button class="m-btn m-btn-primary" style="margin-top:10px;flex-shrink:0;" onclick="goToUploadStep()">
+            ✨ Continue Personalization
+          </button>
+        </div>
+      </div>
+
+      <div class="m-step" id="ms0">
+        <div class="modal-header">
+          <h2>📸 Personalize Your Book</h2>
+          <p id="modal-book-name">Upload two photos to begin</p>
+        </div>
+        <div class="modal-body">
+          <div class="upload-grid" id="upload-grid">
+            <div class="upload-zone" id="uz1">
+              <input type="file" id="photo1" accept="image/*" onchange="onPhoto(1)" />
+              <div id="uz1-default">
+                <div class="uz-icon">👤</div>
+                <div class="uz-title">Character 1</div>
+                <div class="uz-hint">e.g. Hero</div>
+              </div>
+              <div class="uz-preview" id="uz1-preview">
+                <img id="uz1-img" src="" alt="Photo 1" />
+                <div class="ok">✅ Photo ready</div>
+              </div>
+            </div>
+            <div class="upload-zone" id="uz2">
+              <input type="file" id="photo2" accept="image/*" onchange="onPhoto(2)" />
+              <div id="uz2-default">
+                <div class="uz-icon">👶</div>
+                <div class="uz-title">Character 2</div>
+                <div class="uz-hint">e.g. Sidekick</div>
+              </div>
+              <div class="uz-preview" id="uz2-preview">
+                <img id="uz2-img" src="" alt="Photo 2" />
+                <div class="ok">✅ Photo ready</div>
+              </div>
+            </div>
+            <div class="upload-zone" id="uz3" style="display:none;">
+              <input type="file" id="photo3" accept="image/*" onchange="onPhoto(3)" />
+              <div id="uz3-default">
+                <div class="uz-icon">👧</div>
+                <div class="uz-title">Character 3</div>
+                <div class="uz-hint">e.g. Sister</div>
+              </div>
+              <div class="uz-preview" id="uz3-preview">
+                <img id="uz3-img" src="" alt="Photo 3" />
+                <div class="ok">✅ Photo ready</div>
+              </div>
+            </div>
+            <div class="upload-zone" id="uz4" style="display:none;">
+              <input type="file" id="photo4" accept="image/*" onchange="onPhoto(4)" />
+              <div id="uz4-default">
+                <div class="uz-icon">🧒</div>
+                <div class="uz-title">Character 4</div>
+                <div class="uz-hint">e.g. Brother</div>
+              </div>
+              <div class="uz-preview" id="uz4-preview">
+                <img id="uz4-img" src="" alt="Photo 4" />
+                <div class="ok">✅ Photo ready</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="name-grid" id="name-grid">
+            <div class="field" id="fn1">
+              <label>Name 1</label>
+              <input type="text" id="cname1" placeholder="e.g. Daddy" />
+            </div>
+            <div class="field" id="fn2">
+              <label>Name 2</label>
+              <input type="text" id="cname2" placeholder="e.g. Aarav" />
+            </div>
+            <div class="field" id="fn3" style="display:none;">
+              <label>Name 3</label>
+              <input type="text" id="cname3" placeholder="e.g. Mommy" />
+            </div>
+            <div class="field" id="fn4" style="display:none;">
+              <label>Name 4</label>
+              <input type="text" id="cname4" placeholder="e.g. Pari" />
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:16px;">
+            <label>Relationship</label>
+            <select id="crelation">
+              <option value="parent-child">👨‍👧 Parent & Child</option>
+              <option value="siblings">👧‍👦 Siblings</option>
+              <option value="grandparent-child">👵‍👧 Grandparent & Child</option>
+              <option value="friends">👫 Two Friends</option>
+            </select>
+          </div>
+
+          <div class="m-msg" id="msg0"></div>
+
+          <button class="m-btn m-btn-primary" id="btn-create" onclick="createBook()">
+            ✨ Upload & Cartoonify
+          </button>
+        </div>
+      </div>
+
+      <div class="m-step" id="ms-cartoon">
+        <div class="modal-header">
+          <h2>🎨 Cartoon Preview</h2>
+          <p>Review cartoon faces before we generate your story pages.</p>
+        </div>
+        <div class="modal-body">
+          <div class="cartoon-preview-grid" id="cartoon-grid">
+            <div class="cartoon-card" id="cc1">
+              <div class="cartoon-icon" id="cartoon1-icon" style="font-size:40px;margin-bottom:10px;">👤</div>
+              <img id="cartoon1-img" src="" alt="Cartoon 1" style="display:none;" />
+              <div class="cartoon-meta" id="cartoon1-mode">Character 1</div>
+            </div>
+            <div class="cartoon-card" id="cc2">
+              <div class="cartoon-icon" id="cartoon2-icon" style="font-size:40px;margin-bottom:10px;">👶</div>
+              <img id="cartoon2-img" src="" alt="Cartoon 2" style="display:none;" />
+              <div class="cartoon-meta" id="cartoon2-mode">Character 2</div>
+            </div>
+            <div class="cartoon-card" id="cc3" style="display:none;">
+              <div class="cartoon-icon" id="cartoon3-icon" style="font-size:40px;margin-bottom:10px;">👧</div>
+              <img id="cartoon3-img" src="" alt="Cartoon 3" style="display:none;" />
+              <div class="cartoon-meta" id="cartoon3-mode">Character 3</div>
+            </div>
+            <div class="cartoon-card" id="cc4" style="display:none;">
+              <div class="cartoon-icon" id="cartoon4-icon" style="font-size:40px;margin-bottom:10px;">🧒</div>
+              <img id="cartoon4-img" src="" alt="Cartoon 4" style="display:none;" />
+              <div class="cartoon-meta" id="cartoon4-mode">Character 4</div>
+            </div>
+          </div>
+
+          <div class="m-msg" id="msg-cartoon"></div>
+
+          <div class="cartoon-actions">
+            <button class="m-btn m-btn-secondary" id="btn-regenerate" onclick="regenerateCartoons()">
+              🔄 Regenerate
+            </button>
+            <button class="m-btn m-btn-primary" id="btn-approve" onclick="approveCartoons()">
+              ✅ Approve & Continue
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-step" id="ms1">
+        <div class="modal-header">
+          <h2>✨ Creating Your Book</h2>
+          <p>Sit back and watch the magic happen!</p>
+        </div>
+        <div class="modal-body m-center">
+          <div style="font-size:56px;margin-bottom:8px;" id="gen-emoji">🎨</div>
+          <div style="font-size:14px;font-weight:600;color:var(--olive-dark);" id="gen-msg">Starting...</div>
+
+          <div class="m-progress">
+            <div class="m-prog-meta">
+              <span id="prog-lbl">Initializing...</span>
+              <span id="prog-pct">0%</span>
+            </div>
+            <div class="m-prog-bar">
+              <div class="m-prog-fill" id="prog-fill" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="m-msg" id="msg1"></div>
+        </div>
+      </div>
+
+      <div class="m-step" id="ms2">
+        <div class="modal-header">
+          <h2>📖 Final Story Preview</h2>
+          <p>Review all generated pages, then download your PDF.</p>
+        </div>
+        <div class="modal-body">
+          <div class="preview-wrap" style="flex: 1;">
+
+            <div class="preview-spread" style="margin-bottom: 20px;">
+              <div class="preview-left">
+                <img id="final-page-image" src="" alt="Final story image" />
+              </div>
+              <div class="preview-right">
+                <div class="preview-text" id="final-page-text">Loading story text...</div>
+                <div class="preview-page-no" id="final-page-number">Page 1</div>
+              </div>
+            </div>
+
+            <div class="preview-actions">
+              <button class="preview-nav" id="final-prev" onclick="finalPrevPage()">← Previous</button>
+              <div class="preview-indicator" id="final-indicator">1 / 5</div>
+              <button class="preview-nav" id="final-next" onclick="finalNextPage()">Next →</button>
+            </div>
+
+          </div>
+          <div class="m-summary" id="summary"></div>
+          <div class="final-actions">
+            <button class="m-btn m-btn-green" onclick="downloadBook()">
+              Download PDF
+            </button>
+            <button class="m-btn" onclick="closeModal();window.scrollTo({top:0,behavior:'smooth'})"
+              style="background:#f5f5f5;color:var(--text-mid);">
+              Create Another Book
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Made with ❤️ &middot; Magic Book &middot; Personalized Storybooks
+  </div>
+
+  <script>
+    // FIX 4: Dynamically set server URL so it works in production
+    var SERVER = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") 
+        ? "http://localhost:5001" 
+        : "";
+
+    var selectedId = "";
+    var selectedName = "";
+    var identityId = "";
+    var jobId = "";
+    var pollTimer = null;
+    var pollErrorCount = 0;
+    var templatesById = {};
+    var selectedTemplate = null;
+    var previewPageIndex = 0;
+    var cartoonPreview = null;
+    var storyPages = [];
+    var activeFlowJobId = "";
+
+    // ─── Badge configs for different template positions ───
+    var badges = [
+      { text: "🏆 #1 Personalized Book", cls: "gold" },
+      { text: "🎁 Perfect Gift", cls: "accent" },
+      { text: "⭐ Celebrating Love", cls: "" },
+      { text: "🌟 Best Seller", cls: "gold" },
+      { text: "❤️ Family Favorite", cls: "accent" },
+      { text: "✨ New", cls: "" }
+    ];
+
+    var descs = [
+      "A personalized keepsake celebrating the bond between family members.",
+      "A beautiful story about the magic of growing up together.",
+      "A heartwarming tale celebrating the love between generations.",
+      "A joyful adventure that brings your family into the story.",
+      "A magical journey through the eyes of your loved ones.",
+      "A wonderful celebration of family bonds and everyday moments."
+    ];
+
+    // ─── Load Templates ───
+    function toAssetUrl(assetPath) {
+      if (!assetPath) {
+        return "";
+      }
+      if (assetPath.startsWith("http://") || assetPath.startsWith("https://")) {
+        return assetPath;
+      }
+      return SERVER + assetPath;
+    }
+
+    async function loadTemplates() {
+      try {
+        var listRes = await fetch(SERVER + "/templates");
+        if (!listRes.ok) {
+          throw new Error("Failed to load templates");
+        }
+        var templateList = await listRes.json();
+
+        document.getElementById("books-loading").style.display = "none";
+
+        if (!Array.isArray(templateList) || templateList.length === 0) {
+          document.getElementById("books-empty").style.display = "block";
+          return;
+        }
+
+        var detailPromises = templateList.map(async function (templateMeta) {
+          try {
+            var detailRes = await fetch(SERVER + "/template/" + encodeURIComponent(templateMeta.id));
+            if (!detailRes.ok) {
+              return null;
+            }
+
+            var detailData = await detailRes.json();
+            if (!detailData.cover && templateMeta.cover) {
+              detailData.cover = templateMeta.cover;
+            }
+            if (!detailData.title && templateMeta.title) {
+              detailData.title = templateMeta.title;
+            }
+            return detailData;
+          } catch (err) {
+            return null;
+          }
+        });
+
+        var templates = (await Promise.all(detailPromises)).filter(Boolean);
+        if (templates.length === 0) {
+          document.getElementById("books-empty").style.display = "block";
+          return;
+        }
+
+        templatesById = {};
+        templates.forEach(function (template) {
+          templatesById[template.id] = template;
+        });
+
+        var grid = document.getElementById("books-grid");
+        grid.innerHTML = "";
+
+        // Update hero books with first 3 template covers
+        templates.slice(0, 3).forEach(function (tmpl, i) {
+          var hb = document.getElementById("hb" + i);
+          if (hb) {
+            var coverUrl = toAssetUrl(tmpl.cover);
+            hb.innerHTML = '<img src="' + coverUrl + '" alt="' + escapeHtml(tmpl.title) + '" onerror="this.style.display=\'none\'" />';
+            hb.onclick = function () { openPersonalize(tmpl.id, tmpl.title); };
+          }
+        });
+
+        // Build book cards
+        templates.forEach(function (tmpl) {
+          var coverUrl = toAssetUrl(tmpl.cover);
+          var pageCount = Array.isArray(tmpl.pages) ? tmpl.pages.length : 0;
+          var description = tmpl.description || "A personalized keepsake story for your family.";
+          var theme = tmpl.theme || "Family Story";
+          var reviews = Math.floor(150 + Math.random() * 250);
+          
+          // FIX 3: Escape HTML characters in title so double quotes don't break layout
+          var safeTitle = escapeHtml(tmpl.title);
+
+          var card = document.createElement("div");
+          card.className = "book-card";
+          card.innerHTML =
+            '<div class="book-cover">' +
+            '<img src="' + coverUrl + '" alt="' + safeTitle + '" onerror="this.parentElement.style.display=\'flex\';this.parentElement.style.alignItems=\'center\';this.parentElement.style.justifyContent=\'center\';this.parentElement.style.fontSize=\'60px\';this.parentElement.innerHTML=\'📖\'" />' +
+            '<div class="book-badge ' + (tmpl.badgeClass || '') + '">' + (tmpl.badge || 'New') + '</div>' +
+            '</div>' +
+            '<div class="book-info">' +
+            '<div class="book-rating"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9/5 from ' + reviews + ' Happy Families</div>' +
+            '<div class="book-title">' + safeTitle + '</div>' +
+            '<div class="book-desc">' + escapeHtml(description) + '</div>' +
+            '<ul class="book-features">' +
+            '<li>' + (tmpl.characters || 2) + ' personalized characters</li>' +
+            '<li>' + pageCount + ' illustrated story pages</li>' +
+            '<li>Cartoon-style face transformation</li>' +
+            '<li>' + escapeHtml(theme) + '</li>' +
+            '</ul>' +
+            '<button class="book-select-btn" onclick="openPersonalize(\'' + tmpl.id + '\',\'' + safeTitle.replace(/'/g, "\\'") + '\')">✨ Personalize This Book</button>' +
+            '</div>';
+
+          grid.appendChild(card);
+        });
+
+      } catch (e) {
+        document.getElementById("books-loading").style.display = "none";
+        document.getElementById("books-empty").style.display = "block";
+        document.getElementById("books-empty").querySelector("p").textContent = "Could not connect to server.";
+      }
+    }
+
+    // ─── Personalize Modal ───
+    async function openPersonalize(id, name) {
+      var template = templatesById[id];
+      if (!template) {
+        try {
+          var detailRes = await fetch(SERVER + "/template/" + encodeURIComponent(id));
+          if (!detailRes.ok) {
+            throw new Error("Template not found");
+          }
+          template = await detailRes.json();
+          templatesById[id] = template;
+        } catch (error) {
+          alert("Unable to open this template right now.");
+          return;
+        }
+      }
+
+      selectedId = template.id || id;
+      selectedName = template.title || name || id;
+      selectedTemplate = template;
+      previewPageIndex = 0;
+
+      showMStep(0);
+      document.getElementById("preview-book-title").textContent = selectedName;
+      
+      var charCount = template.characters || 2;
+      var roles = template.characterRoles || [];
+      document.getElementById("modal-book-name").textContent = '"' + selectedName + '" — Upload ' + charCount + ' photo(s) to begin';
+      
+      // Dynamic slots
+      for (var i = 1; i <= 4; i++) {
+        var uz = document.getElementById("uz" + i);
+        var fn = document.getElementById("fn" + i);
+        var cc = document.getElementById("cc" + i);
+        
+        if (i <= charCount) {
+          if (uz) uz.style.display = "";
+          if (fn) fn.style.display = "";
+          if (cc) cc.style.display = "";
+
+          // Update titles, hints and labels
+          var role = roles[i-1] || {};
+          var titleEl = uz ? uz.querySelector(".uz-title") : null;
+          var hintEl = uz ? uz.querySelector(".uz-hint") : null;
+          var iconEl = uz ? uz.querySelector(".uz-icon") : null;
+          var labelEl = fn ? fn.querySelector("label") : null;
+          
+          if (titleEl) titleEl.textContent = role.title || ("Character " + i);
+          if (hintEl) hintEl.textContent = role.hint || "e.g. Hero";
+          if (iconEl && role.icon) iconEl.textContent = role.icon;
+          if (labelEl) labelEl.textContent = role.title ? (role.title + "'s Name") : ("Name " + i);
+          
+        } else {
+          if (uz) uz.style.display = "none";
+          if (fn) fn.style.display = "none";
+          if (cc) cc.style.display = "none";
+        }
+      }
+      document.getElementById("msg0").style.display = "none";
+      document.getElementById("msg0").className = "m-msg";
+      document.getElementById("msg-cartoon").style.display = "none";
+      document.getElementById("msg-cartoon").className = "m-msg";
+      document.getElementById("msg1").style.display = "none";
+      document.getElementById("msg1").className = "m-msg";
+      document.getElementById("btn-create").disabled = false;
+      document.getElementById("btn-create").innerHTML = "✨ Upload & Cartoonify";
+      document.getElementById("btn-regenerate").disabled = false;
+      document.getElementById("btn-approve").disabled = false;
+      document.getElementById("btn-regenerate").innerHTML = "🔄 Regenerate";
+      document.getElementById("btn-approve").innerHTML = "✅ Approve & Continue";
+      document.getElementById("summary").innerHTML = "";
+      document.getElementById("cartoon1-img").src = "";
+      document.getElementById("cartoon2-img").src = "";
+      document.getElementById("cartoon1-mode").textContent = "Character 1";
+      document.getElementById("cartoon2-mode").textContent = "Character 2";
+      document.getElementById("prog-fill").style.width = "0%";
+      document.getElementById("prog-pct").textContent = "0%";
+      document.getElementById("prog-lbl").textContent = "Initializing...";
+      document.getElementById("gen-msg").textContent = "Starting...";
+      document.getElementById("gen-emoji").innerHTML = "🎨";
+      cartoonPreview = null;
+      storyPages = [];
+      activeFlowJobId = "";
+      identityId = "";
+      jobId = "";
+
+      for (var n = 1; n <= 4; n++) {
+        var pInput = document.getElementById("photo" + n);
+        if (pInput) pInput.value = "";
+        
+        var uz = document.getElementById("uz" + n);
+        if (uz) {
+          uz.classList.remove("done");
+          var def = document.getElementById("uz" + n + "-default");
+          if (def) def.style.display = "";
+          var prv = document.getElementById("uz" + n + "-preview");
+          if (prv) prv.style.display = "none";
+        }
+        
+        var nInput = document.getElementById("cname" + n);
+        if (nInput) nInput.value = "";
+
+        var cImg = document.getElementById("cartoon" + n + "-img");
+        if (cImg) {
+          cImg.src = "";
+          cImg.style.display = "none";
+        }
+        var cIcon = document.getElementById("cartoon" + n + "-icon");
+        if (cIcon) {
+          cIcon.style.display = "block";
+          var r = roles[n-1] || {};
+          if (r.icon) cIcon.textContent = r.icon;
+        }
+        var cMode = document.getElementById("cartoon" + n + "-mode");
+        if (cMode) {
+          var r = roles[n-1] || {};
+          cMode.textContent = r.title || ("Character " + n);
+        }
+      }
+
+      renderPreviewPage();
+
+      document.getElementById("modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+      document.body.style.overflow = "";
+      if (pollTimer) clearInterval(pollTimer);
+    }
+
+    function showMStep(n) {
+      document.querySelectorAll(".m-step").forEach(function (s, i) {
+        s.classList.remove("active");
+        if (i === n) s.classList.add("active");
+      });
+
+      var modalEl = document.querySelector("#modal .modal");
+      if (modalEl) {
+        if (n === 0 || n === 4) {
+          modalEl.classList.add("is-preview");
+        } else {
+          modalEl.classList.remove("is-preview");
+        }
+      }
+    }
+
+    function getPreviewPages() {
+      if (!selectedTemplate) {
+        return [];
+      }
+
+      var pages = [];
+      if (selectedTemplate.cover) {
+        pages.push({
+          kind: "cover",
+          page: "cover",
+          imageUrl: selectedTemplate.cover,
+          text: selectedTemplate.description || ""
+        });
+      }
+
+      if (Array.isArray(selectedTemplate.pages)) {
+        selectedTemplate.pages.forEach(function (page, index) {
+          pages.push({
+            kind: "story",
+            page: index + 1,
+            image: page.image,
+            imageUrl: page.imageUrl,
+            text: page.text || ""
+          });
+        });
+      }
+
+      return pages;
+    }
+
+    function renderPreviewPage() {
+      var pages = getPreviewPages();
+      var imageEl = document.getElementById("preview-page-image");
+      var textEl = document.getElementById("preview-page-text");
+      var pageNoEl = document.getElementById("preview-page-number");
+      var indicatorEl = document.getElementById("preview-indicator");
+      var prevBtn = document.getElementById("preview-prev");
+      var nextBtn = document.getElementById("preview-next");
+
+      if (pages.length === 0) {
+        imageEl.src = "";
+        textEl.textContent = "Story preview is not available for this template yet.";
+        pageNoEl.textContent = "Page 0";
+        indicatorEl.textContent = "0 / 0";
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      if (previewPageIndex < 0) previewPageIndex = 0;
+      if (previewPageIndex > pages.length - 1) previewPageIndex = pages.length - 1;
+
+      var page = pages[previewPageIndex];
+      var isCover = page.kind === "cover" || String(page.page).toLowerCase() === "cover";
+      var imagePath = page.imageUrl
+        ? page.imageUrl
+        : (page.image ? ("/templates/" + selectedId + "/" + page.image) : "");
+
+      imageEl.src = toAssetUrl(imagePath);
+      textEl.textContent = page.text || (isCover ? "A magical story made for your family." : "Story text coming soon...");
+      pageNoEl.textContent = isCover ? "Cover" : ("Page " + page.page);
+      indicatorEl.textContent = (previewPageIndex + 1) + " / " + pages.length;
+      prevBtn.disabled = previewPageIndex === 0;
+      nextBtn.disabled = previewPageIndex === pages.length - 1;
+    }
+
+    function previewPrevPage() {
+      if (previewPageIndex <= 0) return;
+      previewPageIndex -= 1;
+      renderPreviewPage();
+    }
+
+    function previewNextPage() {
+      var pages = getPreviewPages();
+      if (previewPageIndex >= pages.length - 1) return;
+      previewPageIndex += 1;
+      renderPreviewPage();
+    }
+
+    function goToUploadStep() {
+      showMStep(1);
+    }
+
+    // Photo upload
+    function onPhoto(n) {
+      var input = document.getElementById("photo" + n);
+      var file = input.files[0];
+      if (!file) return;
+
+      document.getElementById("uz" + n).classList.add("done");
+      document.getElementById("uz" + n + "-default").style.display = "none";
+
+      var prev = document.getElementById("uz" + n + "-preview");
+      prev.style.display = "block";
+
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        document.getElementById("uz" + n + "-img").src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getChildNameFromInputs() {
+      var names = [];
+      for (var i = 1; i <= 4; i++) {
+        var val = document.getElementById("cname" + i).value.trim();
+        if (val) names.push(val);
+      }
+      return names.join(" & ");
+    }
+
+    // ─── Create Book (Upload + Cartoonify) ───
+    async function createBook() {
+      var msgDiv = document.getElementById("msg0");
+      var btn = document.getElementById("btn-create");
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="m-spinner"></span> Uploading...';
+      showMsg(msgDiv, "Uploading photos...", "info");
+
+      try {
+        var charCount = selectedTemplate ? (selectedTemplate.characters || 2) : 2;
+        var fd = new FormData();
+
+        for (var i = 1; i <= charCount; i++) {
+          var fileInput = document.getElementById("photo" + i);
+          var file = fileInput ? fileInput.files[0] : null;
+          if (!file) {
+            showMsg(msgDiv, "Please upload photo for Character " + i + ".", "error");
+            btn.disabled = false;
+            btn.innerHTML = "✨ Upload & Cartoonify";
+            return;
+          }
+          fd.append("photo" + i, file);
+          fd.append("name" + i, document.getElementById("cname" + i).value.trim());
+        }
+
+        fd.append("childName", getChildNameFromInputs());
+
+        var res = await fetch(SERVER + "/api/upload-faces", { method: "POST", body: fd });
+        var data = await res.json();
+
+        if (!res.ok) {
+          showMsg(msgDiv, "Error: " + data.error, "error");
+          btn.disabled = false;
+          btn.innerHTML = "✨ Upload & Cartoonify";
+          return;
+        }
+
+        identityId = data.identityId;
+        showMStep(2);
+        showMsg(document.getElementById("msg-cartoon"), "Photos uploaded. Cartoonifying faces...", "info");
+        await runCartoonify();
+
+      } catch (e) {
+        showMStep(2);
+        showMsg(document.getElementById("msg-cartoon"), "Error: " + e.message, "error");
+        showMsg(msgDiv, "Error: " + e.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "✨ Upload & Cartoonify";
+      }
+    }
+
+    async function runCartoonify() {
+      var msgDiv = document.getElementById("msg-cartoon");
+      var regenBtn = document.getElementById("btn-regenerate");
+      var approveBtn = document.getElementById("btn-approve");
+
+      if (!identityId) {
+        throw new Error("Identity is missing. Please upload photos again.");
+      }
+
+      regenBtn.disabled = true;
+      approveBtn.disabled = true;
+      regenBtn.innerHTML = '<span class="m-spinner"></span> Working...';
+      showMsg(msgDiv, "Generating cartoon previews...", "info");
+
+      try {
+        var res = await fetch(SERVER + "/api/cartoonify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ identityId: identityId, allowFallback: true })
+        });
+        var data = {};
+        try {
+          data = await res.json();
+        } catch (_parseError) {
+          data = {};
+        }
+        if (!res.ok) {
+          var detailText = Array.isArray(data.details) ? (" - " + data.details.join(" | ")) : "";
+          throw new Error((data.error || ("Cartoonify failed (" + res.status + ")")) + detailText);
+        }
+
+        cartoonPreview = data;
+        
+        if (data.characters) {
+          var roles = (selectedTemplate && selectedTemplate.characterRoles) ? selectedTemplate.characterRoles : [];
+          Object.keys(data.characters).forEach(key => {
+            var n = parseInt(key.replace("char", ""));
+            var img = document.getElementById("cartoon" + n + "-img");
+            var icon = document.getElementById("cartoon" + n + "-icon");
+            var meta = document.getElementById("cartoon" + n + "-mode");
+            
+            if (img) {
+              img.src = toAssetUrl(data.characters[key].cartoonUrl) + "?v=" + Date.now();
+              img.style.display = "block";
+            }
+            if (icon) icon.style.display = "none";
+            
+            if (meta) {
+              var r = roles[n-1] || {};
+              var roleTitle = r.title || ("Character " + n);
+              meta.textContent = roleTitle + " • " + (data.characters[key].mode || "cartoon");
+            }
+          });
+        } else {
+          // Fallback to legacy fields
+          if (data.cartoon1) document.getElementById("cartoon1-img").src = toAssetUrl(data.cartoon1) + "?v=" + Date.now();
+          if (data.cartoon2) document.getElementById("cartoon2-img").src = toAssetUrl(data.cartoon2) + "?v=" + Date.now();
+        }
+        if (Array.isArray(data.warnings) && data.warnings.length > 0) {
+          showMsg(msgDiv, "Cartoon preview ready with fallback. " + data.warnings.join(" | "), "info");
+        } else {
+          showMsg(msgDiv, "Cartoon preview ready. Approve or regenerate.", "success");
+        }
+      } finally {
+        regenBtn.disabled = false;
+        approveBtn.disabled = false;
+        regenBtn.innerHTML = "🔄 Regenerate";
+      }
+    }
+
+    async function regenerateCartoons() {
+      try {
+        await runCartoonify();
+      } catch (error) {
+        showMsg(document.getElementById("msg-cartoon"), "Error: " + error.message, "error");
+      }
+    }
+
+    async function approveCartoons() {
+      var msgDiv = document.getElementById("msg-cartoon");
+      var approveBtn = document.getElementById("btn-approve");
+      var regenBtn = document.getElementById("btn-regenerate");
+
+      if (!identityId) {
+        showMsg(msgDiv, "Identity missing. Please upload photos again.", "error");
+        return;
+      }
+
+      approveBtn.disabled = true;
+      regenBtn.disabled = true;
+      approveBtn.innerHTML = '<span class="m-spinner"></span> Starting...';
+      showMsg(msgDiv, "Starting face swap process...", "info");
+
+      try {
+        var res = await fetch(SERVER + "/api/approve-cartoon", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            identityId: identityId,
+            templateId: selectedId,
+            childName: getChildNameFromInputs()
+          })
+        });
+        var data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "Could not approve cartoon");
+        }
+
+        activeFlowJobId = data.jobId;
+        jobId = data.jobId;
+        showMStep(3);
+        pollJob();
+      } catch (error) {
+        showMsg(msgDiv, "Error: " + error.message, "error");
+        approveBtn.disabled = false;
+        regenBtn.disabled = false;
+        approveBtn.innerHTML = "✅ Approve & Continue";
+      }
+    }
+
+    async function finalizeBookForJob(targetJobId) {
+      var res = await fetch(SERVER + "/api/generate-book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jobId: targetJobId })
+      });
+
+      var data = await res.json();
+      if (!res.ok && res.status !== 202) {
+        throw new Error(data.error || "Failed to generate final PDF");
+      }
+
+      if (res.status === 202) {
+        return false;
+      }
+
+      jobId = data.jobId || targetJobId;
+      storyPages = Array.isArray(data.pages) ? data.pages : [];
+      renderStoryPreview(storyPages, data.result || {});
+      showMStep(4);
+      launchConfetti();
+      return true;
+    }
+
+    var finalPageIndex = 0;
+
+    function renderFinalStoryPage() {
+      var imageEl = document.getElementById("final-page-image");
+      var textEl = document.getElementById("final-page-text");
+      var pageNoEl = document.getElementById("final-page-number");
+      var indicatorEl = document.getElementById("final-indicator");
+      var prevBtn = document.getElementById("final-prev");
+      var nextBtn = document.getElementById("final-next");
+
+      if (!storyPages || storyPages.length === 0) {
+        imageEl.src = "";
+        textEl.textContent = "Story pages are not available.";
+        pageNoEl.textContent = "";
+        indicatorEl.textContent = "0 / 0";
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      if (finalPageIndex < 0) finalPageIndex = 0;
+      if (finalPageIndex > storyPages.length - 1) finalPageIndex = storyPages.length - 1;
+
+      var page = storyPages[finalPageIndex];
+      var isCover = (page.kind === "cover") || String(page.page).toLowerCase() === "cover";
+      var pageImageUrl = page.imageUrl || page.url || "";
+      var pageLabel = page.label || (isCover ? "Cover" : "Page " + page.page);
+      var pageText = page.text || (isCover ? (selectedTemplate && selectedTemplate.description ? selectedTemplate.description : "A personalized storybook made for your family.") : " ");
+
+      imageEl.src = toAssetUrl(pageImageUrl) + "?v=" + Date.now();
+      textEl.textContent = pageText;
+      pageNoEl.textContent = pageLabel;
+
+      indicatorEl.textContent = (finalPageIndex + 1) + " / " + storyPages.length;
+      prevBtn.disabled = (finalPageIndex === 0);
+      nextBtn.disabled = (finalPageIndex === storyPages.length - 1);
+    }
+
+    function finalPrevPage() {
+      if (finalPageIndex <= 0) return;
+      finalPageIndex -= 1;
+      renderFinalStoryPage();
+    }
+
+    function finalNextPage() {
+      if (!storyPages || finalPageIndex >= storyPages.length - 1) return;
+      finalPageIndex += 1;
+      renderFinalStoryPage();
+    }
+
+    function renderStoryPreview(pages, result) {
+      storyPages = Array.isArray(pages) ? pages : [];
+      finalPageIndex = 0;
+      renderFinalStoryPage();
+
+      var names = getChildNameFromInputs() || "Family";
+      var failCount = result.failCount || 0;
+      var failText = failCount > 0 ? sumRow("❌", "Failed", failCount) : "";
+
+      document.getElementById("summary").innerHTML =
+        sumRow("📖", "Book", selectedName) +
+        sumRow("👥", "Characters", names) +
+        sumRow("📄", "Pages", result.bookPageCount || storyPages.length || 0) +
+        sumRow("✅", "Faces Swapped", result.successCount || 0) + failText;
+    }
+
+    // ─── Poll Job ───
+    function pollJob() {
+      var emojis = ["🎨", "✨", "🖌️", "📸", "🪄", "⭐", "🌟"];
+      var ei = 0;
+      pollErrorCount = 0;
+      if (pollTimer) {
+        clearInterval(pollTimer);
+      }
+
+      pollTimer = setInterval(async function () {
+        try {
+          var trackedJobId = activeFlowJobId || jobId;
+          if (!trackedJobId) {
+            return;
+          }
+
+          var res = await fetch(SERVER + "/api/jobs/" + trackedJobId);
+          var msg1 = document.getElementById("msg1");
+
+          if (!res.ok) {
+            var errData = {};
+            try {
+              errData = await res.json();
+            } catch (_err) { }
+
+            if (res.status === 404) {
+              clearInterval(pollTimer);
+              showMStep(1);
+              showMsg(document.getElementById("msg0"), "Job lost ho gayi. Please upload and try again.", "error");
+              document.getElementById("btn-create").disabled = false;
+              document.getElementById("btn-create").innerHTML = "✨ Upload & Cartoonify";
+              return;
+            }
+
+            pollErrorCount += 1;
+            if (pollErrorCount >= 5) {
+              clearInterval(pollTimer);
+              document.getElementById("gen-emoji").innerHTML = "⚠️";
+              document.getElementById("gen-msg").textContent = "Unable to get job updates.";
+              showMsg(msg1, (errData.error || "Unable to check job status.") + " Please try again.", "error");
+            }
+            return;
+          }
+
+          var job = await res.json();
+          pollErrorCount = 0;
+          var pct = job.progress || 0;
+
+          document.getElementById("prog-fill").style.width = pct + "%";
+          document.getElementById("prog-pct").textContent = pct + "%";
+          document.getElementById("prog-lbl").textContent = job.message || "Processing...";
+          document.getElementById("gen-msg").textContent = job.message || "Processing...";
+
+          ei = (ei + 1) % emojis.length;
+          document.getElementById("gen-emoji").innerHTML = emojis[ei];
+
+          if (job.status === "completed") {
+            clearInterval(pollTimer);
+            jobId = job.jobId;
+            storyPages = (job.result && job.result.pages) ? job.result.pages : [];
+            renderStoryPreview(storyPages, job.result || {});
+            setTimeout(function () {
+              showMStep(4);
+              launchConfetti();
+            }, 700);
+            return;
+          }
+
+          // FIX 1: Safely handle awaiting_pdf so it doesn't hang UI forever
+          if (job.status === "awaiting_pdf") {
+            clearInterval(pollTimer);
+            document.getElementById("gen-msg").textContent = "Finalizing PDF...";
+            document.getElementById("prog-lbl").textContent = "Generating final PDF...";
+            document.getElementById("prog-fill").style.width = "95%";
+            document.getElementById("prog-pct").textContent = "95%";
+            
+            try {
+              var finalized = await finalizeBookForJob(job.jobId);
+              if (!finalized) {
+                pollJob(); // Safe to restart polling if it's still processing
+              }
+            } catch (finalizeErr) {
+              document.getElementById("gen-emoji").innerHTML = "⚠️";
+              document.getElementById("gen-msg").textContent = "Error finalizing PDF.";
+              showMsg(msg1, finalizeErr.message || "Failed to generate the final PDF.", "error");
+            }
+            return;
+          }
+
+          if (job.status === "failed") {
+            clearInterval(pollTimer);
+            document.getElementById("gen-emoji").innerHTML = "😢";
+            document.getElementById("gen-msg").textContent = "Error: " + job.message;
+            showMsg(msg1, "Error: " + job.message, "error");
+          }
+        } catch (e) {
+          pollErrorCount += 1;
+          if (pollErrorCount >= 5) {
+            clearInterval(pollTimer);
+            document.getElementById("gen-emoji").innerHTML = "⚠️";
+            document.getElementById("gen-msg").textContent = "Network or server issue.";
+            showMsg(document.getElementById("msg1"), "Network error while checking progress. Please try again.", "error");
+          }
+        }
+      }, 3000);
+    }
+
+    async function downloadBook() {
+      var target = jobId || activeFlowJobId;
+      var previewMsg = document.getElementById("msg1");
+      var cartoonMsg = document.getElementById("msg-cartoon");
+
+      if (!target) {
+        showMsg(previewMsg, "Download failed: job id missing.", "error");
+        alert("Download failed: job id missing.");
+        return;
+      }
+
+      try {
+        var res = await fetch(SERVER + "/api/jobs/" + target + "/download", {
+          method: "GET"
+        });
+
+        if (!res.ok) {
+          var errData = {};
+          try {
+            errData = await res.json();
+          } catch (_parseErr) {
+            errData = {};
+          }
+          throw new Error(errData.error || ("Download failed (" + res.status + ")"));
+        }
+
+        var blob = await res.blob();
+        var blobUrl = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = "personalized-storybook.pdf";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          URL.revokeObjectURL(blobUrl);
+          a.remove();
+        }, 1000);
+      } catch (err) {
+        showMsg(previewMsg, "Error: " + err.message, "error");
+        showMsg(cartoonMsg, "Error: " + err.message, "error");
+        try {
+          window.location.href = SERVER + "/api/jobs/" + target + "/download";
+        } catch (_navErr) {
+          alert("Download failed: " + err.message);
+        }
+      }
+    }
+
+    // ─── Helpers ───
+    function showMsg(el, msg, type) {
+      el.textContent = msg;
+      el.className = "m-msg " + type;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function sumRow(icon, key, val) {
+      return '<div class="m-sum-row"><span class="k">' + icon + " " + key + '</span><span class="v">' + val + '</span></div>';
+    }
+
+    function launchConfetti() {
+      var colors = ["#d4763c", "#5a6b4d", "#d4a853", "#e8a06a", "#8a9b7a", "#f472b6", "#60a5fa"];
+      for (var i = 0; i < 60; i++) {
+        (function (i) {
+          setTimeout(function () {
+            var p = document.createElement("div");
+            p.className = "confetti-p";
+            var sz = 5 + Math.random() * 8;
+            p.style.cssText = "left:" + (Math.random() * 100) + "vw;top:-10px;width:" + sz + "px;height:" + sz + "px;background:" + colors[Math.floor(Math.random() * colors.length)] + ";border-radius:" + (Math.random() > 0.5 ? "50%" : "2px") + ";animation-duration:" + (2 + Math.random() * 2) + "s;";
+            document.body.appendChild(p);
+            setTimeout(function () { p.remove(); }, 4500);
+          }, i * 30);
+        })(i);
+      }
+    }
+
+    // ─── Init ───
+    document.addEventListener("DOMContentLoaded", loadTemplates);
+  </script>
+</body>
+
+</html>

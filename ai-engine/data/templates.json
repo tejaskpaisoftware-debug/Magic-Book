@@ -1,0 +1,170 @@
+[
+    {
+        "id": "hug-forever",
+        "title": "A Hug That Lasts Forever",
+        "description": "A personalized keepsake celebrating the loving bond between parent and child.",
+        "theme": "Parent & Child Love",
+        "badge": "🏆 #1 Personalized Book",
+        "badgeClass": "gold",
+        "relationship": "parent-child",
+        "emoji": "🤗",
+        "color": "#d4763c",
+        "cover": {
+            "text": "A Hug That Lasts Forever",
+            "prompt": "children's storybook cover illustration, a loving parent hugging a small child, both smiling with big expressive eyes, warm golden sunset background, soft watercolor style, pastel colors, warm lighting, the title 'A Hug That Lasts Forever' in elegant handwritten letters, heartwarming and cozy feeling, high quality children's picture book cover"
+        },
+        "pages": [
+            {
+                "page": 1,
+                "text": "[CHARACTER1] and [CHARACTER2] loved spending time together. Every morning started with a big, warm hug that made everything feel just right. 'You're my sunshine,' [CHARACTER1] would say with the biggest smile.",
+                "prompt": "two characters standing close together in a cozy kitchen, parent figure and child, morning sunlight streaming through window, both smiling with big expressive eyes, faces clearly visible, front-facing characters, medium shot, simple warm kitchen background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting"
+            },
+            {
+                "page": 2,
+                "text": "One sunny afternoon, [CHARACTER1] and [CHARACTER2] went to the park. They played on the swings, chased butterflies, and shared ice cream under the big oak tree. 'This is the best day ever!' laughed [CHARACTER2].",
+                "prompt": "two characters sitting together on a park bench sharing ice cream, parent and child, big oak tree above them, butterflies around, both faces clearly visible and front-facing, medium shot, simple park background with green grass, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters, big expressive eyes"
+            },
+            {
+                "page": 3,
+                "text": "As they walked home, they found a tiny bird with a hurt wing sitting on the path. Together, [CHARACTER1] and [CHARACTER2] gently picked it up and made a cozy nest from soft leaves. 'We'll take care of you,' whispered [CHARACTER2].",
+                "prompt": "two characters kneeling together looking at a tiny bird in their hands, parent and child, both faces clearly visible and front-facing, gentle caring expressions, simple garden path background, medium shot, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters, big expressive eyes, wholesome family moment"
+            },
+            {
+                "page": 4,
+                "text": "That night, as the stars began to twinkle, [CHARACTER1] tucked [CHARACTER2] into bed. 'Do you know what my favorite thing in the whole world is?' asked [CHARACTER1]. 'What?' asked [CHARACTER2] with curious eyes. 'Loving you,' said [CHARACTER1] softly.",
+                "prompt": "two characters in a cozy bedroom, parent sitting on bed tucking child in, warm lamp light, stars visible through window, both faces clearly visible and front-facing, medium shot, simple bedroom background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters, big expressive eyes, heartfelt bedtime scene"
+            },
+            {
+                "page": 5,
+                "text": "[CHARACTER2] smiled and gave [CHARACTER1] the biggest hug ever. 'I love you more than all the stars in the sky,' said [CHARACTER2]. And in that moment, they both knew that their love would last forever and ever.",
+                "prompt": "two characters hugging tightly, parent and child, both smiling with eyes closed, magical sparkles and stars around them, soft golden glow, faces clearly visible, front-facing, medium shot, simple dreamy background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters, big expressive eyes, heartwarming final page"
+            }
+        ]
+    },
+    {
+        "id": "found-magic",
+        "title": "The Day We Found Magic",
+        "description": "A joyful adventure about two kids discovering a magical day together.",
+        "theme": "Celebrating Sibling Love",
+        "badge": "⭐ Celebrating Sibling Love",
+        "badgeClass": "",
+        "relationship": "siblings",
+        "emoji": "✨",
+        "color": "#7c3aed",
+        "cover": {
+            "text": "The Day We Found Magic",
+            "prompt": "children's storybook cover illustration, two children standing together in a magical garden with glowing flowers and butterflies, both looking amazed with big expressive eyes, soft watercolor style, pastel colors, warm lighting, the title 'The Day We Found Magic' in sparkly golden letters, whimsical and enchanting, high quality children's picture book cover"
+        },
+        "pages": [
+            {
+                "page": 1,
+                "text": "[CHARACTER1] and [CHARACTER2] were the best of friends. They loved exploring the garden behind their house. 'Let's go on an adventure today!' said [CHARACTER1] with excitement. 'Yes! Let's find something magical!' cheered [CHARACTER2].",
+                "prompt": "two children standing together at a garden gate, both looking excited and ready for adventure, faces clearly visible, front-facing characters, medium shot, simple garden background with flowers, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters, big expressive eyes"
+            },
+            {
+                "page": 2,
+                "text": "Deep in the garden, they found a tiny door hidden behind the roses. [CHARACTER1] and [CHARACTER2] looked at each other with wide eyes. 'Should we open it?' whispered [CHARACTER1]. 'Together!' said [CHARACTER2], and they both reached for the handle.",
+                "prompt": "two children kneeling together in front of a tiny glowing door hidden among rose bushes, both faces clearly visible and front-facing, expressions of wonder, medium shot, simple garden background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters, big expressive eyes"
+            },
+            {
+                "page": 3,
+                "text": "Inside, they discovered a world where flowers could sing and butterflies left trails of sparkles! A friendly bunny wearing a tiny hat hopped up to them. 'Welcome to the Magic Garden!' it said. [CHARACTER1] and [CHARACTER2] couldn't believe their eyes!",
+                "prompt": "two children standing together in a magical garden with glowing singing flowers, sparkle trails from butterflies, a cute bunny with a tiny hat in front of them, both children's faces clearly visible and front-facing, amazed expressions, medium shot, magical garden background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting"
+            },
+            {
+                "page": 4,
+                "text": "The bunny gave them each a magic flower that glowed with a warm light. 'This flower only blooms when you share love and kindness,' said the bunny. [CHARACTER1] and [CHARACTER2] held their flowers close and promised to always be kind to each other.",
+                "prompt": "two children standing together each holding a glowing magical flower, bunny between them, both faces clearly visible and front-facing, warm smiles, soft glow from flowers lighting their faces, medium shot, simple magical garden background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters"
+            },
+            {
+                "page": 5,
+                "text": "As the sun set, [CHARACTER1] and [CHARACTER2] walked home hand in hand, their magic flowers glowing brightly. 'Today was the best day,' said [CHARACTER2]. 'Every day is magical when I'm with you,' smiled [CHARACTER1]. And they knew the magic would never fade.",
+                "prompt": "two children walking hand in hand on a garden path at sunset, both holding glowing flowers, faces clearly visible, front-facing, warm smiles, beautiful sunset sky, medium shot, simple path background, children's storybook illustration, soft watercolor style, pastel colors, warm golden lighting, adorable cartoon characters, big expressive eyes, heartwarming ending"
+            }
+        ]
+    },
+    {
+        "id": "grandma-gift",
+        "title": "Grandma's Secret Gift",
+        "description": "A beautiful story about the timeless love between grandparent and grandchild.",
+        "theme": "Perfect Gift for Grandparents",
+        "badge": "🎁 Perfect Gift for Grandparents",
+        "badgeClass": "accent",
+        "relationship": "grandparent-child",
+        "emoji": "👵",
+        "color": "#059669",
+        "cover": {
+            "text": "Grandma's Secret Gift",
+            "prompt": "children's storybook cover illustration, a grandmother and grandchild standing together in a cozy cottage doorway, both smiling warmly with big expressive eyes, flowers around the door, soft watercolor style, pastel colors, warm lighting, the title 'Grandma's Secret Gift' in gentle cursive letters, nostalgic and heartwarming, high quality children's picture book cover"
+        },
+        "pages": [
+            {
+                "page": 1,
+                "text": "[CHARACTER2] loved visiting [CHARACTER1]'s cozy little house. It always smelled like fresh cookies and warm hugs. 'Come in, my darling! I have something special for you today,' said [CHARACTER1] with a twinkle in her eye.",
+                "prompt": "grandmother and child standing together at a cozy cottage door, grandmother welcoming child inside, both faces clearly visible, front-facing characters, warm smiles, flower pots by the door, medium shot, simple cottage background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters, big expressive eyes"
+            },
+            {
+                "page": 2,
+                "text": "[CHARACTER1] and [CHARACTER2] sat together in the kitchen and baked the most delicious cookies. They shaped them like stars and hearts. [CHARACTER2] got flour on their nose and [CHARACTER1] laughed. 'You look like a little snowman!' she giggled.",
+                "prompt": "grandmother and child standing together at a kitchen counter baking cookies, flour on the counter, cookie shapes visible, both faces clearly visible and front-facing, laughing expressions, medium shot, simple cozy kitchen background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters, big expressive eyes"
+            },
+            {
+                "page": 3,
+                "text": "After the cookies cooled, [CHARACTER1] opened an old wooden box. Inside was a beautiful storybook with golden pages. 'This was my book when I was your age,' said [CHARACTER1]. Together they read the magical stories, each one more wonderful than the last.",
+                "prompt": "grandmother and child sitting together on a cozy couch, both looking at an old golden storybook, both faces clearly visible and front-facing, expressions of wonder and love, warm lamp light, medium shot, simple living room background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters"
+            },
+            {
+                "page": 4,
+                "text": "'The real secret gift isn't this book,' whispered [CHARACTER1]. 'It's the love we share. Every time you feel lonely, just remember our cookies, our stories, and how much I love you.' [CHARACTER2]'s eyes sparkled with happy tears.",
+                "prompt": "grandmother and child facing each other, grandmother holding child's hands, both faces clearly visible and front-facing, emotional loving moment, soft warm light around them, medium shot, simple cozy room background, children's storybook illustration, soft watercolor style, pastel colors, warm lighting, adorable cartoon characters, big expressive eyes, tender moment"
+            },
+            {
+                "page": 5,
+                "text": "[CHARACTER2] hugged [CHARACTER1] tightly. 'You're the best grandma in the whole wide world!' said [CHARACTER2]. [CHARACTER1] smiled and whispered, 'And you're my greatest treasure.' They sat together watching the sunset, two hearts full of forever love.",
+                "prompt": "grandmother and child hugging each other by a window with a beautiful sunset, both faces clearly visible, warm smiles, golden sunset light on their faces, medium shot, simple window background, children's storybook illustration, soft watercolor style, pastel colors, warm golden lighting, adorable cartoon characters, big expressive eyes, heartwarming ending, love and warmth"
+            }
+        ]
+    },
+    {
+        "id": "magical-family-adventure",
+        "title": "Our Magical Family Adventure",
+        "description": "A beautiful story about a family's journey through an enchanted world.",
+        "theme": "Family Adventure",
+        "badge": "🌟 New Family Story",
+        "badgeClass": "accent",
+        "relationship": "family",
+        "emoji": "👨‍👩‍👧‍👦",
+        "color": "#3b82f6",
+        "cover": {
+            "text": "Our Magical Family Adventure",
+            "prompt": "Soft watercolor children's book illustration, warm colors, magical atmosphere, Pixar-like characters, bright nature backgrounds, friendly and cute style. SCENE: Father, Mother, Brother, and Sister standing together in a beautiful magical garden with glowing flowers and butterflies. A cozy storybook feeling, warm sunset lighting, joyful atmosphere."
+        },
+        "pages": [
+            {
+                "page": 1,
+                "text": "[CHARACTER1], [CHARACTER2], [CHARACTER3], and [CHARACTER4] began their adventure walking into a colorful enchanted forest with tall trees and glowing plants.",
+                "prompt": "Soft watercolor children's book illustration, warm colors, magical atmosphere, Pixar-like characters. SCENE: Father, Mother, Brother, and Sister begin their adventure walking into a colorful enchanted forest with tall trees and glowing plants."
+            },
+            {
+                "page": 2,
+                "text": "The family discovered a sparkling river with tiny magical fish jumping from the water while everyone looked amazed.",
+                "prompt": "Soft watercolor children's book illustration, warm colors, magical atmosphere, Pixar-like characters. SCENE: Father, Mother, Brother, and Sister discover a sparkling river with tiny magical fish jumping from the water while everyone looks amazed."
+            },
+            {
+                "page": 3,
+                "text": "[CHARACTER3] and [CHARACTER4] found glowing butterflies while [CHARACTER1] and [CHARACTER2] watched proudly in a flower field.",
+                "prompt": "Soft watercolor children's book illustration, warm colors, magical atmosphere, Pixar-like characters. SCENE: Brother and Sister find glowing butterflies while Father and Mother watch proudly in a flower field."
+            },
+            {
+                "page": 4,
+                "text": "The family reached a cozy treehouse where warm lights glowed from the windows.",
+                "prompt": "Soft watercolor children's book illustration, warm colors, magical atmosphere, Pixar-like characters. SCENE: Father, Mother, Brother, and Sister reach a cozy treehouse where warm lights glow from the windows."
+            },
+            {
+                "page": 5,
+                "text": "They sat together under the stars at night, watching magical fireflies and smiling happily.",
+                "prompt": "Soft watercolor children's book illustration, warm colors, magical atmosphere, Pixar-like characters. SCENE: Father, Mother, Brother, and Sister sit together under the stars at night, watching magical fireflies and smiling happily."
+            }
+        ]
+    }
+]
